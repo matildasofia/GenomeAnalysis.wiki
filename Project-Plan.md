@@ -1,10 +1,28 @@
-**Project aims**
+### Project aims
 
 This project is based on the article "_Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum_" (Christel et al 2017), which aims to assemble and annotate the full genome of _L.ferriphilum_. In addition, a differential expression analysis is performed comparing the gene expression of a continuous bacterial culture and a biomining culture. The continuous culture was steadily provided with ferrous iron as its energy source while the biomining culture was given chalcopyrite, giving the opportunity to evaluate which genes are part of the adaptation of _L.ferriphilum_ to its niche acidic and metal-rich environments. 
 
-**Time plan**
+### Analyses to be made
 
-**Data organization**
+* Genome assembly of PacBio reads. This is going to be performed with Canu, which also includes preprocessing of the raw reads. 
+* Quality assessment of genome assembly. Performed with Quast in addition to the quality control performed by Canu in the genome assembly. 
+* Structural and functional annotation of genome assembly. Performed with Prokka.
+* Synteny comparison with a closely related genome with blastn. 
+* Preprocessing of RNA reads, including trimming and quality check. Quality check is to be performed both before and after trimming. Since Illumina was used to produce the reads, FastQC will be used. The results can in addition be compared to the already trimmed reads available in the data. 
+* Differential expression analysis through mapping and counting RNA-seq reads. The mapping part will be performed with BWA, and the python package HTseq will be used to obtain the quantity of mapped reads. 
+
+
+### Time plan
+
+The project span over the period 20/3 - 17/5 2023. Time bottlenecks in terms of software usage are the genome assembly with Canu (approximated to 11,5 h), mapping of RNA reads with BWA (estimated to 5 h with two cores), and quantification of mapped RNA reads with HTseq (estimated to 8 h). Since these three softwares take a lot of time, proper preparation and time management is needed 
+
+| Week | 12 | 13 | 14| 15 | 16 | 17 | 18 | 19 | 20|
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Project activity | Project planning | Project planning, organization and genome assembly| Easter | Genome assembly and annotation | Synteny comparison and preprocessing of RNA reads | Differential expression analysis | Analysis of results | Analysis of results, finishing and presentation preparation | Presentation preparation|
+
+If time allows, further analyses may be performed such as refinement of the results from the assembly and annotation as well as comparative genomics. All software runs should be finished before the first of may. 
+
+### Data organization
 
 Data supplied consists of raw reads of both DNA and RNA from the paper. Data will be stored in a separate folder with version control. Folders will be organized as follows:
 
