@@ -1,0 +1,1 @@
+Genomic DNA of Leptospirillum ferriphilum was sequenced using PacBio single molecule real-time (SMRT), a long-read sequencing method. To assemble the raw data obtained from the process as well as , the software Canu (version 2.2) was used. 
