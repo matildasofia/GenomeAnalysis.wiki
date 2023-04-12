@@ -7,9 +7,9 @@ This project is based on the article "_Multi-omics Reveals the Lifestyle of the 
 * Genome assembly of PacBio reads. This is going to be performed with Canu, which also includes preprocessing of the raw reads. 
 * Quality assessment of genome assembly. Performed with Quast in addition to the quality control performed by Canu in the genome assembly. 
 * Structural and functional annotation of genome assembly. Performed with Prokka.
-* Synteny comparison with a closely related genome with blastn. 
+* Synteny comparison with a closely related genome with blastn, visualized with ACT. 
 * Preprocessing of RNA reads, including trimming and quality check. Quality check is to be performed both before and after trimming. Since Illumina was used to produce the reads, FastQC will be used. The results can in addition be compared to the already trimmed reads available in the data. 
-* Differential expression analysis through mapping and counting RNA-seq reads. The mapping part will be performed with BWA, and the python package HTseq will be used to obtain the quantity of mapped reads. 
+* Differential expression analysis through mapping and counting RNA-seq reads. The mapping part where are aligned to a reference genome will be performed with the software package BWA. R library DESeq2, and the software HTseq will be used to obtain the quantity of mapped reads. 
 
 
 ### Time plan
@@ -24,11 +24,10 @@ If time allows, further analyses may be performed such as refinement of the resu
 
 ### Data organization
 
-Data supplied consists of raw reads of both DNA and RNA from the paper. Data will be stored in a separate folder with version control. Folders will be organized as follows:
+Data supplied consists of raw reads of both DNA and RNA from the paper. Data will be stored in a separate folder with restricted version control. Raw data is supplied in a folder independent of my personal one, and will not be posted in the github repository. Folders will be organized as follows:
 
 * Data
   * Metadata
-  * Raw data
   * Processed data
 * Analysis
   * Genome_assembly
