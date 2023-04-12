@@ -9,12 +9,12 @@ This project is based on the article "_Multi-omics Reveals the Lifestyle of the 
 * Structural and functional annotation of genome assembly. Performed with Prokka.
 * Synteny comparison with a closely related genome with blastn, visualized with ACT. 
 * Preprocessing of RNA reads, including trimming and quality check. Quality check is to be performed both before and after trimming. Since Illumina was used to produce the reads, FastQC will be used. The results can in addition be compared to the already trimmed reads available in the data. 
-* Differential expression analysis through mapping and counting RNA-seq reads. The mapping part where are aligned to a reference genome will be performed with the software package BWA. R library DESeq2, and the software HTseq will be used to obtain the quantity of mapped reads. 
+* Differential expression analysis through mapping and counting RNA-seq reads. The mapping part where reads are aligned to a reference genome will be performed with the software package BWA. Based on the resulting mapping, the software HTseq will be used to obtain the quantity of mapped reads and the R library DESeq2 will be used to quantify the measurements. 
 
 
 ### Time plan
 
-The project span over the period 20/3 - 17/5 2023. Time bottlenecks in terms of software usage are the genome assembly with Canu (approximated to 11,5 h), mapping of RNA reads with BWA (estimated to 5 h with two cores), and quantification of mapped RNA reads with HTseq (estimated to 8 h). Since these three softwares take a lot of time, proper preparation and time management is needed 
+The project span over the period 20/3 - 17/5 2023. Time bottlenecks in terms of software usage are the genome assembly with Canu (approximated to 11,5 h), mapping of RNA reads with BWA (estimated to 5 h with two cores), and quantification of mapped RNA reads with HTseq (estimated to 8 h). Since these three softwares take a lot of time, proper preparation and time management is needed.
 
 | Week | 12 | 13 | 14| 15 | 16 | 17 | 18 | 19 | 20|
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
