@@ -11,7 +11,26 @@ Genomic DNA of Leptospirillum ferriphilum was sequenced using PacBio single mole
     -raw \
     -pacbio $INPUT
 
-The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/01_canu_sbatch.sh). `$INPUT` and `$OUTPUT` are references to the paths of raw reads and to which directory the output files of the software are to be put. `-p` denotes the prefix that is supposed to be used for the output files, `useGrid=false` ensures Canu is running on a local machine and `raw` is used to inform of the characteristics of the input reads.   
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/01_canu_sbatch.sh). `$INPUT` and `$OUTPUT` are references to the paths of raw reads and to which directory the output files of the software are to be put. `-p` denotes the prefix that is supposed to be used for the output files, `useGrid=false` ensures Canu is running on a local machine and `raw` is used to inform of the characteristics of the input reads.
+
+Two contigs were found in the assembly. 
+One of length 2 561 801 and one of length 52 617 bp. 
+#tigID  tigLen  coverage        tigClass        sugRept sugBubb sugCirc numChildren
+1       2561801 21.32   contig  no      no      yes     3498
+2       52617   11.16   contig  no      no      no      21
+
+len
+   Length of the sequence, in bp.
+reads
+   Number of reads used to form the contig.
+class
+   Type of sequence.  Unassembled sequences are primarily low-coverage sequences spanned by a single read.
+suggestRepeat
+   If yes, sequence was detected as a repeat based on graph topology or read overlaps to other sequences.
+suggestBubble
+   If yes, sequence is likely a bubble based on potential placement within longer sequences.
+suggestCircular
+   If yes, sequence is likely circular.  The fasta line will have a trim=X-Y to indicate the non-redundant coordinates
 
 ## Evaluation of assembly
 Controlling the quality of the assembly is necessary to ensure reliable results in all steps following the assembly. A first measure of quality assessment is performed in the assembly with Canu, but additional quality measures were computed using QUAST (version 5.0.2). Code for calling the QUAST pipeline:
@@ -25,7 +44,24 @@ Controlling the quality of the assembly is necessary to ensure reliable results 
 The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/02_quast_sbatch.sh). `$INPUT`, `$OUTPUT` and `$REFERENCE` are variables for their respective paths. Four threads are used and gene-finding is set as this is a de novo assembly without an annotated genome as reference. 
 
 ## Gene annotation
+A structural and functional annotation of the genome assembly is necessary to map the genome of L.ferriphilum and obtain knowledge of its genes and other structural elements. This is essential for the differential expression analysis to observe which genes are involved in the adaptation of the bacteria in a stressful environment. Prokka is a software pipeline for annotation of prokaryotic, archae and viral genomes which utilizes several different databases for the identification of structural and functional domains, and the version 1.14.6 was used to annotate the genome of L.ferriphilum. The following code was used to call the Prokka pipeline:
 
+    prokka \
+    --outdir $OUTPUT --prefix lferriphilum --addgenes --force \
+    --genus Leptospirillum --species ferriphilum --strain DSM_14647 \
+    --gram neg --usegenus \
+    $INPUT
+
+Results:
+organism: Leptospirillum ferriphilum DSM_14647 
+contigs: 2
+bases: 2614418
+CDS: 2600
+CRISPR: 1
+gene: 2655
+rRNA: 6
+tRNA: 48
+tmRNA: 1
 
 
 
