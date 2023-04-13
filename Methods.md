@@ -43,6 +43,26 @@ Controlling the quality of the assembly is necessary to ensure reliable results 
 
 The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/02_quast_sbatch.sh). `$INPUT`, `$OUTPUT` and `$REFERENCE` are variables for their respective paths. Four threads are used and gene-finding is set as this is a de novo assembly without an annotated genome as reference. 
 
+To visualize the quality of the contigs created in the assembly, a plot using mummer was created. The commands for using the mummer software was as follows: 
+
+    mummer \
+    $REFERENCE \
+    $INPUT \
+    > $OUTPUT/mummer_match.mums
+    
+    cd $OUTPUT
+    
+    mummerplot \
+    -R $REFERENCE \
+    -Q $INPUT \
+    -p lferriphilum_mummerplot \
+    --png \
+    $OUTPUT/mummer_match.mums
+    
+    gnuplot lferriphilum_mummerplot.gp
+
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/03_mummerplot_sbatch.sh).
+
 ## Gene annotation
 A structural and functional annotation of the genome assembly is necessary to map the genome of L.ferriphilum and obtain knowledge of its genes and other structural elements. This is essential for the differential expression analysis to observe which genes are involved in the adaptation of the bacteria in a stressful environment. Prokka is a software pipeline for annotation of prokaryotic, archae and viral genomes which utilizes several different databases for the identification of structural and functional domains, and the version 1.14.6 was used to annotate the genome of L.ferriphilum. The following code was used to call the Prokka pipeline:
 
