@@ -83,5 +83,11 @@ rRNA: 6
 tRNA: 48
 tmRNA: 1
 
+## Synteny comparison
+This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
+
+## Differential expression analysis
+FastQC: version 0.11.9
+
 
 
