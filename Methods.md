@@ -89,5 +89,11 @@ This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/
 ## Differential expression analysis
 FastQC: version 0.11.9
 
+# Trimming
 
+# Evaluation of trimming quality
+With fastQC, 
+
+# Mapping
+Performed with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). 
 
