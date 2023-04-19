@@ -1,5 +1,5 @@
+# Genome assembly
 ## Genome assembly
-
 Genomic DNA of Leptospirillum ferriphilum was sequenced using PacBio single molecule real-time (SMRT), a long-read sequencing method. The software Canu (version 2.2) was used to assemble the raw sequences obtained, which also performs trimming of the reads and quality control as in addition to assemble the sequences. The following commands were used to call the Canu pipeline: 
 
     canu \
@@ -86,14 +86,14 @@ tmRNA: 1
 ## Synteny comparison
 This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
 
-## Differential expression analysis
+# Differential expression analysis
 FastQC: version 0.11.9
 
-# Trimming
+## Trimming
 
-# Evaluation of trimming quality
+## Evaluation of trimming quality
 With fastQC, 
 
-# Mapping
-Performed with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). 
+## Mapping
+Performed with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). Since the sequences range between 36-126 (in one file, check the others). 
 
