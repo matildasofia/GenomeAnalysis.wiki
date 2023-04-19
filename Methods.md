@@ -87,13 +87,40 @@ tmRNA: 1
 This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
 
 # Differential expression analysis
-FastQC: version 0.11.9
+
 
 ## Trimming
 
+    trimmomatic \
+    PE -threads 4 \
+    -basein $INPUT \
+    -baseout $OUTPUT \
+    ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 \
+    LEADING:3 \
+    TRAILING:3 \
+    SLIDINGWINDOW:4:15 \
+    MINLEN:36 \
+
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/02_trimmomatic_sbatch.sh). Suggested parameters and order of processing steps was used as stated in the version manual for paired end trimming. Making sure adapter clipping is early on in the process is crucial for a satisfactory result. 
+
 ## Evaluation of trimming quality
-With fastQC, 
+The quality of the reads were recorded both before and after trimming with FastQC (version 0.11.9) for comparison. 
 
 ## Mapping
 Performed with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). Since the sequences range between 36-126 (in one file, check the others). 
 
+    bwa index $REFERENCE -p indexed_reference
+
+    # map each pair of reads
+    for F in *P1.trim.fastq.gz
+    do
+    FILE=$F
+    f=$(basename "$FILE" P1.trim.fastq.gz)
+    bwa mem \
+    -t 4 \
+    indexed_reference \
+    ${f}P1.trim.fastq.gz ${f}P2.trim.fastq.gz \
+    > $OUTPUT
+    done
+
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/05_bwa_mapping_sbatch.sh). 
