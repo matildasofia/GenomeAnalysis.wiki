@@ -62,6 +62,8 @@ To visualize the quality of the contigs created in the assembly, a plot using mu
     gnuplot lferriphilum_mummerplot.gp
 
 The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/03_mummerplot_sbatch.sh).
+![lferriphilum_mummerplot](https://user-images.githubusercontent.com/92314138/235629785-31cbb82e-1668-4927-82cd-be21545b5e56.png)
+
 
 ## Gene annotation
 A structural and functional annotation of the genome assembly is necessary to map the genome of L.ferriphilum and obtain knowledge of its genes and other structural elements. This is essential for the differential expression analysis to observe which genes are involved in the adaptation of the bacteria in a stressful environment. Prokka is a software pipeline for annotation of prokaryotic, archae and viral genomes which utilizes several different databases for the identification of structural and functional domains, and the version 1.14.6 was used to annotate the genome of L.ferriphilum. The following code was used to call the Prokka pipeline:
@@ -85,6 +87,7 @@ tmRNA: 1
 
 ## Synteny comparison
 This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
+![act](https://user-images.githubusercontent.com/92314138/235626494-28b22b7c-ac32-480c-afa5-16a82a29a04b.png)
 
 # Differential expression analysis
 
