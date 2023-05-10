@@ -17,8 +17,10 @@ Two contigs were found in the assembly.
 One of length 2 561 801 and one of length 52 617 bp. 
 |#tigID | tigLen | coverage   |     tigClass    |    sugRept |sugBubb |sugCirc |numChildren|
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-|1    |   2561801| 21.32 |  contig | no   |   no   |   yes  |   3498|
-|2    |   52617  | 11.16 |  contig | no   |   no   |   no   |   21  |
+|1    |   2 561 801| 21.32 |  contig | no   |   no   |   yes  |   3498|
+|2    |   52 617  | 11.16 |  contig | no   |   no   |   no   |   21  |
+
+Christel et al. also found 2 contigs, one of size 2 569 357 with coverage of 574 and one of 41 141 with coverage of 33. The sizes of both contigs are quite similar, at least the larger ones which both correspond to the circular genome of L. ferriphilum. The reason for the study obtaining a lot more coverage on both contigs is unclear. According to PacBio the desired coverage is 10-15, hence the coverage obtained for contig 1 is sufficient. Additional reads were detected by Canu but with coverage of 1 they were not assembled by the software. 
 
 The size of the genome of L. ferriphilum is 2 569 357 bp according to Christel et al., hence the largest contig corresponds to the circular genome of the bacteria. The coverage of this contig is above the desired coverage of 10-15 presented by PacBio. Additional reads were detected by Canu, but with coverage of 1 they were not assembled by the software. 
 
@@ -57,9 +59,9 @@ The full script can be found [here](https://github.com/matildasofia/GenomeAnalys
 |Total length (>= 10000 bp) | 2614418|
 |Total length (>= 50000 bp) | 2614418|
 
-Overall, the resulting alignment covers most of the reference genome and has few contigs mapping to the same regions based on genome fraction and duplication ratio. The small deviation from one could be due to overlaps between contigs in the assembly. QUAST detected one misassembly of the same length as the total aligned length, 
+Overall, the resulting alignment covers most of the reference genome and the quantity of reads in the contig is even, based on genome fraction and duplication ratio. The small deviation from one could be due to overlaps between contigs in the assembly. QUAST detected one misassembly of the same length as the total aligned length, which suggests that my assembly has some location shift as compared to the reference from Christel et al. This is likely because the genome of the bacteria is circular, and both alignments having origin of replication in different locations. 
 
-To visualize the quality of the contigs created in the assembly, a plot using mummer was created. The commands for using the mummer software was as follows: 
+To visualize the quality of the contigs created in the assembly, a plot using mummer was created comparing the contigs to the reference from Christel et al. The commands for using the mummer software was as follows: 
 
     mummer \
     $REFERENCE \
@@ -77,12 +79,15 @@ To visualize the quality of the contigs created in the assembly, a plot using mu
     
     gnuplot lferriphilum_mummerplot.gp
 
-The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/03_mummerplot_sbatch.sh).
-![lferriphilum_mummerplot](https://user-images.githubusercontent.com/92314138/235629785-31cbb82e-1668-4927-82cd-be21545b5e56.png)
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/03_mummerplot_sbatch.sh)  , and the resulting plot is seen below. 
+
+![lferriphilum_mummerplot](https://github.com/matildasofia/GenomeAnalysis/blob/main/Analysis/01_genome_assembly/03_mummerplot/lferriphilum_mummerplot.png)
+
+The continuous line represents the full conservation between the reference sequence and the assembled contig, the break in the straight line is due to the genome of the bacteria being circular with origin of replication in different locations. Hence there is little to no difference between the compared sequences according to this plot. 
 
 
 ## Gene annotation
-A structural and functional annotation of the genome assembly is necessary to map the genome of L.ferriphilum and obtain knowledge of its genes and other structural elements. This is essential for the differential expression analysis to observe which genes are involved in the adaptation of the bacteria in a stressful environment. Prokka is a software pipeline for annotation of prokaryotic, archae and viral genomes which utilizes several different databases for the identification of structural and functional domains, and the version 1.14.6 was used to annotate the genome of L.ferriphilum. The following code was used to call the Prokka pipeline:
+A structural and functional annotation of the genome assembly is necessary to map the genome of L.ferriphilum and obtain knowledge of its genes and other structural elements. This is essential for the differential expression analysis to observe which genes are involved in the adaptation of the bacteria in a stressful environment. Prokka is a software pipeline for annotation of prokaryotic, archae and viral genomes which utilizes several different databases for the identification of structural and functional domains, and the version 1.14.6 was used to annotate the genome of L.ferriphilum from the sequence alignment. The following code was used to call the Prokka pipeline:
 
     prokka \
     --outdir $OUTPUT --prefix lferriphilum --addgenes --force \
@@ -90,20 +95,22 @@ A structural and functional annotation of the genome assembly is necessary to ma
     --gram neg --usegenus \
     $INPUT
 
-Results:
-organism: Leptospirillum ferriphilum DSM_14647 
-contigs: 2
-bases: 2614418
-CDS: 2600
-CRISPR: 1
-gene: 2655
-rRNA: 6
-tRNA: 48
-tmRNA: 1
+||Project | Christel et al.|
+|-- | --| --|
+|contigs| 2:2 561 801/52 617| 2:2 569 357/41 141|
+|CDS| 2600| 1846|
+|genes| 2655| 2541 |
+|rRNA/tRNA/tmRNA| 6/48/1 | 6/48/1 |
+|CRISPR| 1| 1|
+_Table ... Summary of annotation results for the project as well as the study performed by Christel et al._
+
+This table shows the annotation as a result from prokka for this project as well as the resulting annotation performed by Christel et al. on Leptospirillum ferriphilum from strain DSM_14647. Many similarities can be seen in the comparison between the results, for example the exact same number of sequences coding for structural RNA. The annotation made in this project could however find both more genes and coding sequences, most likely as a result of the databases used having been updated continuously for the six years since the article was published. 
+
 
 ## Synteny comparison
 This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
 ![act](https://user-images.githubusercontent.com/92314138/235626494-28b22b7c-ac32-480c-afa5-16a82a29a04b.png)
+
 
 # Differential expression analysis
 
@@ -120,7 +127,15 @@ This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/
     SLIDINGWINDOW:4:15 \
     MINLEN:36 \
 
-The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/02_trimmomatic_sbatch.sh). Suggested parameters and order of processing steps was used as stated in the version manual for paired end trimming. Making sure adapter clipping is early on in the process is crucial for a satisfactory result. 
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/02_trimmomatic_sbatch.sh). Suggested parameters and order of processing steps was used as stated in the trimmomatic version manual for paired end trimming. For example, making sure adapter clipping is early on in the process is important to avoid problems down the line and getting satisfactory result so `ILLUMINACLIP` was performed first. Another trimming step is `LEADING`, which trims the start of the reads if the quality is below a certain threshold (in this case 3). Similar to LEADING, `TRAILING` cuts the end of the reads. `SLIDINGWINDOW` is a trimming step which looks at the average quality of a read starting from the 5' end, cutting if the average quality is below a threshold. `MINLEN` is used to scan the read's length disregarding those that are below a specified length. `PE` is set as the sequences was retrieved through paired end sequencing. 
+
+As the data obtained contained trimmed reads, trimming through trimmomatic was only performed on one of the raw read pairs to get an understanding of the process. 
+
+- How many reads have been discarded after trimming?
+- How can this affect your future analyses and results?
+- How is the quality of your data after trimming?
+What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+
 
 ## Evaluation of trimming quality
 The quality of the reads were recorded both before and after trimming with FastQC (version 0.11.9) for comparison. 
