@@ -15,22 +15,13 @@ The full script can be found [here](https://github.com/matildasofia/GenomeAnalys
 
 Two contigs were found in the assembly. 
 One of length 2 561 801 and one of length 52 617 bp. 
-#tigID  tigLen  coverage        tigClass        sugRept sugBubb sugCirc numChildren
-1       2561801 21.32   contig  no      no      yes     3498
-2       52617   11.16   contig  no      no      no      21
+|#tigID | tigLen | coverage   |     tigClass    |    sugRept |sugBubb |sugCirc |numChildren|
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+|1    |   2561801| 21.32 |  contig | no   |   no   |   yes  |   3498|
+|2    |   52617  | 11.16 |  contig | no   |   no   |   no   |   21  |
 
-len
-   Length of the sequence, in bp.
-reads
-   Number of reads used to form the contig.
-class
-   Type of sequence.  Unassembled sequences are primarily low-coverage sequences spanned by a single read.
-suggestRepeat
-   If yes, sequence was detected as a repeat based on graph topology or read overlaps to other sequences.
-suggestBubble
-   If yes, sequence is likely a bubble based on potential placement within longer sequences.
-suggestCircular
-   If yes, sequence is likely circular.  The fasta line will have a trim=X-Y to indicate the non-redundant coordinates
+The size of the genome of L. ferriphilum is 2 569 357 bp according to Christel et al., hence the largest contig corresponds to the circular genome of the bacteria. The coverage of this contig is above the desired coverage of 10-15 presented by PacBio. Additional reads were detected by Canu, but with coverage of 1 they were not assembled by the software. 
+
 
 ## Evaluation of assembly
 Controlling the quality of the assembly is necessary to ensure reliable results in all steps following the assembly. A first measure of quality assessment is performed in the assembly with Canu, but additional quality measures were computed using QUAST (version 5.0.2). Code for calling the QUAST pipeline:
@@ -41,7 +32,32 @@ Controlling the quality of the assembly is necessary to ensure reliable results 
     -t 4 \
     --gene-finding
 
-The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/02_quast_sbatch.sh). `$INPUT`, `$OUTPUT` and `$REFERENCE` are variables for their respective paths. Four threads are used and gene-finding is set as this is a de novo assembly without an annotated genome as reference. 
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/01_genome_assembly/02_quast_sbatch.sh). `$INPUT`, `$OUTPUT` and `$REFERENCE` are variables for their respective paths. Four threads are used and gene-finding is set as this is a de novo assembly without an annotated genome as reference. Statistics produced from the quality assessment by QUAST can be seen in the following table:
+
+|****Genome statistics**** | ****lferriphilum.contigs****|
+|-- | --|
+|Genome fraction (%) | 97.566|
+|Duplication ratio | 1.006|
+|Largest alignment | 2051677|
+|Total aligned length | 2561801|
+|NGA50 | 2051677|
+|LGA50 | 1|
+|****Misassemblies**** |  
+|# misassemblies | 1|
+|Misassembled contigs length | 2561801|
+|****Mismatches**** |  
+|# mismatches per 100 kbp | 0|
+|# indels per 100 kbp | 12.92|
+|# N's per 100 kbp | 0|
+|****Statistics without reference**** |  
+|# contigs | 2|
+|Largest contig | 2561801|
+|Total length | 2614418|
+|Total length (>= 1000 bp) | 2614418|
+|Total length (>= 10000 bp) | 2614418|
+|Total length (>= 50000 bp) | 2614418|
+
+Overall, the resulting alignment covers most of the reference genome and has few contigs mapping to the same regions based on genome fraction and duplication ratio. The small deviation from one could be due to overlaps between contigs in the assembly. QUAST detected one misassembly of the same length as the total aligned length, 
 
 To visualize the quality of the contigs created in the assembly, a plot using mummer was created. The commands for using the mummer software was as follows: 
 
