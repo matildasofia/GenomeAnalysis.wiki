@@ -107,6 +107,17 @@ _Table ... Summary of annotation results for the project as well as the study pe
 
 This table shows the annotation as a result from prokka for this project as well as the resulting annotation performed by Christel et al. on Leptospirillum ferriphilum from strain DSM_14647. Many similarities can be seen in the comparison between the results, for example the exact same number of sequences coding for structural RNA. The annotation made in this project could however find both more genes and coding sequences, most likely as a result of the databases used having been updated continuously for the six years since the article was published. 
 
+Questions for annotation: 
+ What types of features are detected by the software? Which ones are more reliable
+a priori?
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
 
 ## Synteny comparison
 This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/NZ_CP007243.1 
@@ -117,6 +128,7 @@ This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/
 
 
 ## Trimming
+Was in this project as well as by Christel et al. performed with trimmomatic. The commands used to call the trimmomatic pipeline:
 
     trimmomatic \
     PE -threads 4 \
@@ -130,7 +142,7 @@ This sequence was used for the comparison: https://www.ncbi.nlm.nih.gov/nuccore/
 
 The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/02_trimmomatic_sbatch.sh). Suggested parameters and order of processing steps was used as stated in the trimmomatic version manual for paired end trimming. For example, making sure adapter clipping is early on in the process is important to avoid problems down the line and getting satisfactory result so `ILLUMINACLIP` was performed first. Another trimming step is `LEADING`, which trims the start of the reads if the quality is below a certain threshold (in this case 3). Similar to LEADING, `TRAILING` cuts the end of the reads. `SLIDINGWINDOW` is a trimming step which looks at the average quality of a read starting from the 5' end, cutting if the average quality is below a threshold. `MINLEN` is used to scan the read's length disregarding those that are below a specified length. `PE` is set as the sequences was retrieved through paired end sequencing. 
 
-As the data obtained contained trimmed reads, trimming through trimmomatic was only performed on one of the raw read pairs to get an understanding of the process. 
+Questions for reads preprocessing has been weaved into the text. As the data obtained contained trimmed reads, trimming through trimmomatic was only performed on one of the raw read pairs to get an understanding of the process. 
 
 
 ## Evaluation of trimming quality
@@ -153,7 +165,9 @@ _Table ... read counts (million) for raw and trimmed sequencings_
 
 As seen in the table above, the trimming process removed about 19.7% of reads based on the read count for every read file. Even after removing low quality reads a high quantity of reads are left for further analysis, hence the amount of reads should be sufficient to perform the differential expression analysis. However, this could influence the downstream analysis if the error profiles for the sequencing method is biased, in which the removal of reads could result in disrupting the quantity ratios of the RNA reads. Even with this risk, low quality reads might not be of good enough quality to map to the reference, or even map to the wrong location, so removing this should not highly affect the result negatively.  
 
-![fastqc_per_base_sequence_quality_plot (6)](https://github.com/matildasofia/GenomeAnalysis/assets/92314138/d815e287-cafe-4638-a927-eb3612e8189f) ![fastqc_per_base_sequence_quality_plot (7)](https://github.com/matildasofia/GenomeAnalysis/assets/92314138/89d87a09-c648-401f-87cb-421aab9912d4)
+|||
+| -- | -- |
+|![fastqc_per_base_sequence_quality_plot (8)](https://github.com/matildasofia/GenomeAnalysis/assets/92314138/3d5a93f9-9275-49fb-9a99-5b8bb289d669)|![fastqc_per_base_sequence_quality_plot (9)](https://github.com/matildasofia/GenomeAnalysis/assets/92314138/b729bdc0-bcec-4621-ab3f-e84e3e9d8cbf)| 
 
 _Figure ... Mean quality score before and after trimming, plot exported from MultiQC report_
 
@@ -164,12 +178,12 @@ _Figure ... read lengths after trimming, plot exported from MultiQC report_
 
 Before trimming all reads were of length 126 bp, as seen in the plot the reads are of differing length after trimming. Most are of length 120 bp or longer, but some reads have been trimmed to shorter lengths. 
 
-Questions for FASTQC:
+Questions for FASTQC:  
 FASTQ files contain the sequence reads as well as their quality scores for each base based on the phred system. Paired reads are in separate files, in our case they have the same prefix but are numbered to separate them. Some issues observed in the data is the lower quality at the ends of the sequences. The paired end reading can solve this in downstream analyses as the lower quality reads obtained in the end of sequences will have a higher quality in the corresponding pair. 
 
 
 ## Mapping
-Performed with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). Since the sequences range between 36-126 (in one file, check the others). 
+Mapping the RNA transcripts to the genome is necessary to analyze gene expression, to relate each transcript to the reference genome to subsequently analyze the quantity of expressed genes. The trimmed transcripts were mapped to the reference with BWA-MEM since this is the newest and most high performing of the versions for sequences longer than 100 bp (allows 70bp to 1Mbp). Since the trimmed sequences can range between 36-126, this option will produce the best results. The following code was used to call the bwa pipeline:  
 
     bwa index $REFERENCE -p indexed_reference
 
@@ -185,4 +199,14 @@ Performed with BWA-MEM since this is the newest and most high performing of the 
     > $OUTPUT
     done
 
-The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/05_bwa_mapping_sbatch.sh). 
+The full script can be found [here](https://github.com/matildasofia/GenomeAnalysis/blob/main/Code/03_differential_expression/05_bwa_mapping_sbatch.sh). The contig file produced by Canu was used as the `REFERENCE` and was indexed as a first step in the mapping process. Further both trimmed paired end files of RNA reads were used as well as the indexed reference to map the reads to the assembled genome. 
+
+
+
+- What percentage of your reads map back to your contigs? Why do you think that is?
+- What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
+- What percentage of reads map to genes? 
+- How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping? 
+- What do you interpret from your read coverage differences across the genome? 
+- Do you see big differences between replicates?
+ 
