@@ -4,5 +4,16 @@
     - [03_differential_expression](https://github.com/matildasofia/GenomeAnalysis/tree/main/Code/03_differential_expression)
 
 - [Analysis](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis) 
-   - 
-   - 
+   - [01_genome_assembly](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/01_genome_assembly)
+       - [01_canu](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/01_genome_assembly/01_canu)
+       - [02_quast_QC](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/01_genome_assembly/02_quast_QC)
+       - [03_mummerplot](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/01_genome_assembly/03_mummerplot)
+   - [02_annotation/01_prokka](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/02_annotation/01_prokka)
+   - [03_differential_expression](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/03_differential_expression)
+       - [01_pre_fastQC](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/03_differential_expression/01_pre_fastQC)
+       - [03_post_fastQC](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/03_differential_expression/03_post_fastQC)
+       - [04_mapping_bwa](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/03_differential_expression/04_mapping_bwa)
+       - [05_map_count_htseq](https://github.com/matildasofia/GenomeAnalysis/tree/main/Analysis/03_differential_expression/05_map_count_htseq)
+- [Data](https://github.com/matildasofia/GenomeAnalysis/tree/main/Data)
+   - [processed_data/prokka](https://github.com/matildasofia/GenomeAnalysis/tree/main/Data/processed_data/prokka)
+   - [raw_data](https://github.com/matildasofia/GenomeAnalysis/tree/main/Data/raw_data)
