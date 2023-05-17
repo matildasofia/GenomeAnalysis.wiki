@@ -1,3 +1,5 @@
+All the code written is in the code folder for each project step. The outputs were saved in the corresponding analysis directory for the specific software. Additional files and modifications of files are located in the data directory. 
+
 - [Code](https://github.com/matildasofia/GenomeAnalysis/tree/main/Code)
     - [01_genome_assembly](https://github.com/matildasofia/GenomeAnalysis/tree/main/Code/01_genome_assembly)
     - [02_annotation](https://github.com/matildasofia/GenomeAnalysis/tree/main/Code/02_annotation)
